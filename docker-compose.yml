@@ -61,6 +61,9 @@ services:
     pull_policy: never # dùng image vừa build ở service web, không tải từ internet
     command: ["worker"]
     restart: unless-stopped
+    # Giới hạn tài nguyên để việc nén video không làm nghẽn VPS dùng chung (đổi trong .env)
+    cpus: ${WORKER_CPUS:-4.5}
+    mem_limit: ${WORKER_MEM:-2g}
     depends_on:
       web:
         condition: service_healthy
@@ -71,6 +74,7 @@ services:
       PROXY_MAX_SIZE: ${PROXY_MAX_SIZE:-2560}
       PREVIEW_ON_DRIVE: ${PREVIEW_ON_DRIVE:-on}
       FFMPEG_PRESET: ${FFMPEG_PRESET:-superfast}
+      FFMPEG_THREADS: ${FFMPEG_THREADS:-4}
       SKIP_PROXY: ${SKIP_PROXY:-on}
       SKIP_PROXY_MAX_MBPS: ${SKIP_PROXY_MAX_MBPS:-25}
       PROXY_CRF: ${PROXY_CRF:-19}
